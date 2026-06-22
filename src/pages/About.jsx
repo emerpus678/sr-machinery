@@ -61,8 +61,8 @@ export default function About() {
             <FadeIn delay={0.15}>
               <div className="rounded-2xl h-80 overflow-hidden border border-accent/20">
               <img
-                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&h=500&fit=crop"
-                alt="SR Machinary Suppliers warehouse"
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&h=500&fit=crop"
+                alt="Heavy construction machinery supplied by SR Machinary"
                 className="w-full h-full object-cover"
               />
             </div>

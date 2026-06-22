@@ -159,8 +159,8 @@ export default function Home() {
             <FadeIn delay={0.15}>
               <div className="rounded-2xl h-80 overflow-hidden border border-accent/20">
                 <img
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&h=500&fit=crop"
-                  alt="SR Machinary Suppliers"
+                  src="https://images.unsplash.com/photo-1581147036320-c49c89fe7160?w=800&h=500&fit=crop"
+                  alt="Hand tools and machinery at SR Machinary Suppliers"
                   className="w-full h-full object-cover"
                 />
               </div>
