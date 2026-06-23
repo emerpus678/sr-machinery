@@ -102,9 +102,9 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Products</h1>
+          <h1 className="text-2xl font-bold text-white">Website Products</h1>
           <p className="text-gray-500 text-sm mt-1">
-            {products.length} product{products.length !== 1 ? 's' : ''} — changes appear on the public site
+            {products.length} product{products.length !== 1 ? 's' : ''} on the public website
           </p>
         </div>
         <button

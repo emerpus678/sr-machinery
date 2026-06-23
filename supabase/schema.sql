@@ -66,3 +66,57 @@ create policy "Authenticated delete product images"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'product-images');
+
+-- ── Admin: Stock record keeping ──
+-- Run this section in SQL Editor if tables don't exist yet
+
+create table if not exists stock_items (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  category text not null,
+  quantity integer not null default 0 check (quantity >= 0),
+  unit_price numeric,
+  notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table stock_items enable row level security;
+
+create policy "Authenticated read stock_items"
+  on stock_items for select to authenticated using (true);
+
+create policy "Authenticated insert stock_items"
+  on stock_items for insert to authenticated with check (true);
+
+create policy "Authenticated update stock_items"
+  on stock_items for update to authenticated using (true) with check (true);
+
+create policy "Authenticated delete stock_items"
+  on stock_items for delete to authenticated using (true);
+
+-- ── Admin: Daily sales records ──
+
+create table if not exists daily_sales (
+  id uuid primary key default gen_random_uuid(),
+  item_name text not null,
+  price numeric not null check (price >= 0),
+  given_to text not null default '',
+  sale_date date not null default current_date,
+  notes text,
+  created_at timestamptz not null default now()
+);
+
+alter table daily_sales enable row level security;
+
+create policy "Authenticated read daily_sales"
+  on daily_sales for select to authenticated using (true);
+
+create policy "Authenticated insert daily_sales"
+  on daily_sales for insert to authenticated with check (true);
+
+create policy "Authenticated update daily_sales"
+  on daily_sales for update to authenticated using (true) with check (true);
+
+create policy "Authenticated delete daily_sales"
+  on daily_sales for delete to authenticated using (true);

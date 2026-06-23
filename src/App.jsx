@@ -10,6 +10,9 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import AdminLogin from './pages/admin/AdminLogin'
 import AdminDashboard from './pages/admin/AdminDashboard'
+import AdminStock from './pages/admin/AdminStock'
+import AdminSales from './pages/admin/AdminSales'
+import AdminVatCalculator from './pages/admin/AdminVatCalculator'
 
 export default function App() {
   return (
@@ -39,6 +42,9 @@ export default function App() {
           )}
         >
           <Route index element={<AdminDashboard />} />
+          <Route path="stock" element={<AdminStock />} />
+          <Route path="sales" element={<AdminSales />} />
+          <Route path="vat" element={<AdminVatCalculator />} />
         </Route>
         <Route path={`${ADMIN_BASE_PATH}/`} element={<Navigate to={ADMIN_BASE_PATH} replace />} />
       </Routes>

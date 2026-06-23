@@ -1,6 +1,7 @@
 import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { ADMIN_LOGIN_PATH } from '../../lib/adminConfig'
+import AdminNav from './AdminNav'
 import Logo from '../Logo'
 
 export default function AdminLayout() {
@@ -36,6 +37,7 @@ export default function AdminLayout() {
         </div>
       </header>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <AdminNav />
         <Outlet />
       </main>
     </div>
