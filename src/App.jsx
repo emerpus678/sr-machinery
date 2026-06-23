@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 import AdminLayout from './components/admin/AdminLayout'
@@ -48,6 +49,7 @@ export default function App() {
         </Route>
         <Route path={`${ADMIN_BASE_PATH}/`} element={<Navigate to={ADMIN_BASE_PATH} replace />} />
       </Routes>
+      <SpeedInsights />
     </BrowserRouter>
   )
 }
