@@ -32,9 +32,8 @@ export default function App() {
 
         {/* Secret admin routes (path from VITE_ADMIN_PATH in .env) */}
         <Route path={ADMIN_LOGIN_PATH} element={<AdminLogin />} />
-        <Route path={`${ADMIN_LOGIN_PATH}/`} element={<Navigate to={ADMIN_LOGIN_PATH} replace />} />
         <Route
-          path={`${ADMIN_BASE_PATH}/*`}
+          path={ADMIN_BASE_PATH}
           element={(
             <ProtectedRoute>
               <AdminLayout />

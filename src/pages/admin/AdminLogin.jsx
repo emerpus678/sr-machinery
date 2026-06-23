@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { ADMIN_BASE_PATH, ADMIN_LOGIN_PATH } from '../../lib/adminConfig'
 import Logo from '../../components/Logo'
+import LoadingSpinner from '../../components/LoadingSpinner'
 
 export default function AdminLogin() {
   const { signIn, isSupabaseConfigured, user, isAdmin, loading } = useAuth()
@@ -16,7 +17,15 @@ export default function AdminLogin() {
   const from = location.state?.from?.pathname || ADMIN_BASE_PATH
   const unauthorized = location.state?.error === 'unauthorized'
 
-  if (!loading && user && isAdmin) {
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-surface flex items-center justify-center">
+        <LoadingSpinner />
+      </div>
+    )
+  }
+
+  if (user && isAdmin) {
     return <Navigate to={ADMIN_BASE_PATH} replace />
   }
 
