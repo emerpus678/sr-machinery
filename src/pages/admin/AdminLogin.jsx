@@ -26,10 +26,20 @@ export default function AdminLogin() {
     setSubmitting(true)
 
     try {
-      await signIn(email, password)
+      const normalizedEmail = email.trim().toLowerCase()
+      await signIn(normalizedEmail, password)
       navigate(from, { replace: true })
     } catch (err) {
-      setError('Invalid email or password.')
+      const message = err?.message || ''
+      if (message.toLowerCase().includes('email not confirmed')) {
+        setError('Email not confirmed. In Supabase → Authentication → Users, confirm the user or recreate with "Auto Confirm" checked.')
+      } else if (message.toLowerCase().includes('invalid login credentials')) {
+        setError('Invalid email or password. Use admin@srmachinery.com.np and the password from Supabase → Authentication → Users.')
+      } else if (message) {
+        setError(message)
+      } else {
+        setError('Sign in failed. Check your email, password, and Supabase user setup.')
+      }
     } finally {
       setSubmitting(false)
     }

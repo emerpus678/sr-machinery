@@ -20,6 +20,7 @@ export default function FadeIn({
       className={className}
       variants={fadeUp}
       initial="hidden"
+      animate="visible"
       whileInView="visible"
       viewport={viewportOnce}
       custom={delay}

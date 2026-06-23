@@ -34,7 +34,7 @@ export default function App() {
         <Route path={ADMIN_LOGIN_PATH} element={<AdminLogin />} />
         <Route path={`${ADMIN_LOGIN_PATH}/`} element={<Navigate to={ADMIN_LOGIN_PATH} replace />} />
         <Route
-          path={ADMIN_BASE_PATH}
+          path={`${ADMIN_BASE_PATH}/*`}
           element={(
             <ProtectedRoute>
               <AdminLayout />
@@ -46,7 +46,6 @@ export default function App() {
           <Route path="sales" element={<AdminSales />} />
           <Route path="vat" element={<AdminVatCalculator />} />
         </Route>
-        <Route path={`${ADMIN_BASE_PATH}/`} element={<Navigate to={ADMIN_BASE_PATH} replace />} />
       </Routes>
     </BrowserRouter>
   )

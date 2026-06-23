@@ -13,6 +13,7 @@ export default function StaggerGrid({ children, className = '' }) {
       className={className}
       variants={staggerContainer}
       initial="hidden"
+      animate="visible"
       whileInView="visible"
       viewport={viewportOnce}
     >

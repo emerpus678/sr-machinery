@@ -18,10 +18,27 @@ export function AuthProvider({ children }) {
       return
     }
 
-    db.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
       setLoading(false)
-    })
+    }
+
+    const timeout = window.setTimeout(finish, 8000)
+
+    db.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        setUser(session?.user ?? null)
+      })
+      .catch(() => {
+        setUser(null)
+      })
+      .finally(() => {
+        window.clearTimeout(timeout)
+        finish()
+      })
 
     const { data: { subscription } } = db.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null)
@@ -40,6 +57,7 @@ export function AuthProvider({ children }) {
     if (!db) throw new Error('Supabase is not configured')
     const { data, error } = await db.auth.signInWithPassword({ email, password })
     if (error) throw error
+    setUser(data.session?.user ?? data.user ?? null)
     return data
   }
 
