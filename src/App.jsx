@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 import AdminLayout from './components/admin/AdminLayout'
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="vat" element={<AdminVatCalculator />} />
         </Route>
       </Routes>
+      <SpeedInsights />
     </BrowserRouter>
   )
 }
